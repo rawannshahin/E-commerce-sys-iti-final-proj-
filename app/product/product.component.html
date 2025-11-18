@@ -1,0 +1,39 @@
+<div class="container pt-5">
+  <div class="row">
+    @for(p of filteredList ; track p){
+    <!-- <div class="col-md-4" *ngFor="let p of prdList; trackBy: trackById"> -->
+      <div class="card mb-4 mx-2" style="width: 18rem; border: 3px solid #000;">
+        <img [src]="p.thumbnail" class="card-img-top" alt="{{ p.title }}">
+        <div class="card-body">
+          <h5 class="card-title">{{ p.title }}</h5>
+          <p class="card-text">{{ p.description }}</p>
+          <p class="card-text"><strong>Price:</strong> ${{ p.price }}</p>
+          <p class="card-text"><strong>Discount:</strong> {{ p.discountPercentage }}%</p>
+          <p class="card-text"><strong>Rating:</strong> {{ p.rating }}</p>
+          
+          
+          <br>
+          @if(p.stock==0){
+            <p class="bg-danger text-light text-center align-middle" style="font-size: 20px;">Out of stock</p>
+          }@else if (p.stock === 1) {
+            <p class="bg-warning text-light text-center align-middle" style="font-size: 20px;">Last item</p>
+          }@else{
+            <p>In Stock : {{p.stock}}</p>
+          }
+          <input type="number" name="" id="" #iteminp [max]="p.stock" >
+          <button class="btn btn-dark"  (click)="Shopping(p.price,iteminp.value,p)" [disabled]="p.stock === 0" >buy</button>
+          <a class="btn-btn-success mx-3"  [routerLink]="['/products',p.id]"> MoRE INFO</a>
+          <br>
+          <button class="btn btn-danger mx-4 mt-4" (click)="OpenPrdDetails(p.id)">Details</button>
+          <button class="btn btn-dark mt-4" (click)="DeletePrdBYID(p.id)">Delete</button>
+        </div>
+      </div>}
+    <!-- </div> -->
+  </div>
+</div>
+<br>
+<!-- <h1>the total price : {{TotalPrice | calc:100}}</h1> -->
+
+  
+ 
+  

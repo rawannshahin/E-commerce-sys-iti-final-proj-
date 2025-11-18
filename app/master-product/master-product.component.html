@@ -1,0 +1,10 @@
+<select [(ngModel)]="SelectedCatID" class="form-select" >
+    @for(cat of categoryList ; track cat){
+        <option [value]="cat.id">{{cat.name}}</option>
+    }
+</select>
+<hr>
+<app-product [SendedID]="SelectedCatID"  (PrdsTotalPrice)="RecivedPrice($event)"> </app-product>
+<br>
+
+<h1>the total price : {{RecivedTotalPrice|calc:100}} </h1>

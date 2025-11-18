@@ -1,0 +1,9 @@
+<div class="slider">
+    <img [src]="images[currentIndex]" alt="Image" class="slider-image">
+    <div class="controls">
+      <button (click)="showPrevious()">Previous</button>
+      <button (click)="showNext()">Next</button>
+      <button (click)="startSlideShow()">Play</button>
+      <button (click)="stopSlideShow()">Stop</button>
+    </div>
+  </div>

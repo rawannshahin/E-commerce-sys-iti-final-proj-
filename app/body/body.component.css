@@ -1,0 +1,33 @@
+.slider {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+  }
+  
+  .slider-image {
+    width: 100%;
+    height: auto;
+  }
+  
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px; /* Space between buttons */
+    margin-top: 10px; /* Space between image and buttons */
+  }
+  
+  button {
+    background-color:green;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 25px;
+  }
+  
+  button:hover {
+    background-color: #0056b3;
+  }
+  
+  
